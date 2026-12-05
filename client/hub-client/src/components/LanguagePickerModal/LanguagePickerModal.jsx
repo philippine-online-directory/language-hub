@@ -73,6 +73,11 @@ export default function LanguagePickerModal({ isOpen, onClose, onSelect, selecte
 
     if (!isOpen) return null;
 
+    const closePicker = () => {
+        modalRef.current.close();
+        onClose();
+    };
+
     return createPortal(
         <dialog
             className={styles.modal}
@@ -80,16 +85,16 @@ export default function LanguagePickerModal({ isOpen, onClose, onSelect, selecte
             aria-labelledby="language-picker-title"
             onCancel={(event) => {
                 event.preventDefault();
-                onClose();
+                closePicker();
             }}
             onClick={(event) => {
-                if (event.target === event.currentTarget) onClose();
+                if (event.target === event.currentTarget) closePicker();
             }}
         >
             <div className={styles.modalContent}>
                 <header className={styles.modalHeader}>
                     <h2 id="language-picker-title" className={styles.modalTitle}>Select a language</h2>
-                    <button type="button" className={styles.closeButton} onClick={onClose}>Close</button>
+                    <button type="button" className={styles.closeButton} onClick={closePicker}>Close</button>
                 </header>
 
                 <Input
@@ -116,7 +121,7 @@ export default function LanguagePickerModal({ isOpen, onClose, onSelect, selecte
                                 <li key={lang.id}>
                                     <button
                                         className={`${styles.langItem} ${lang.slug === selectedSlug ? styles.selected : ''}`}
-                                        onClick={() => { onSelect(lang); onClose(); }}
+                                        onClick={() => { onSelect(lang); closePicker(); }}
                                         type="button"
                                         aria-pressed={lang.slug === selectedSlug}
                                     >
