@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { languageService } from '../../api/languageService';
+import MapViewport from './MapViewport';
 import { locations } from './locations';
 import styles from './LanguageMap.module.css';
 
@@ -67,6 +68,7 @@ function LanguageDetails({ location }) {
 
 export default function LanguageMap() {
     const [selected, setSelected] = useState(null);
+    const [mapSession, setMapSession] = useState(0);
     const dialogRef = useRef(null);
     const launcherRef = useRef(null);
     const previewRef = useRef(null);
@@ -91,6 +93,7 @@ export default function LanguageMap() {
     const closeMap = () => {
         dialogRef.current.close();
         setSelected(null);
+        setMapSession((session) => session + 1);
         launcherRef.current.focus({ preventScroll: true });
     };
 
@@ -107,7 +110,6 @@ export default function LanguageMap() {
                 <span className={styles.launcherLabel}>
                     Explore language map <span aria-hidden="true">↗</span>
                 </span>
-                <span className={styles.launcherTooltip} aria-hidden="true">Click to explore language map</span>
             </button>
 
             <dialog
@@ -132,38 +134,7 @@ export default function LanguageMap() {
                 </header>
 
                 <div className={styles.dialogBody}>
-                    <div className={styles.mapSide}>
-                        <div className={styles.stage} aria-label="Language locations" role="group">
-                            <div ref={mapRef} className={`${styles.drawing} ${styles.expandedMap}`} aria-hidden="true" />
-                            <svg className={styles.leaders} viewBox="0 0 1000 1000" aria-hidden="true">
-                                {locations.map(({ slug, point, pin }) => (
-                                    <g key={slug} className={selected?.slug === slug ? styles.selectedLeader : undefined}>
-                                        <line x1={point[0]} y1={point[1]} x2={pin[0]} y2={pin[1]} />
-                                        <circle cx={point[0]} cy={point[1]} r="8" />
-                                    </g>
-                                ))}
-                            </svg>
-
-                            {locations.map((location) => (
-                                <button
-                                    key={location.slug}
-                                    type="button"
-                                    aria-label={`${location.name}, ${location.place}`}
-                                    aria-pressed={selected?.slug === location.slug}
-                                    aria-controls="map-language-details"
-                                    className={styles.pin}
-                                    style={{ left: `${location.pin[0] / 10}%`, top: `${location.pin[1] / 10}%` }}
-                                    onClick={() => setSelected(location)}
-                                >
-                                    <span className={styles.pinHead} aria-hidden="true" />
-                                    <span className={styles.pinName} aria-hidden="true">{location.name}</span>
-                                </button>
-                            ))}
-                        </div>
-                        <a className={`${styles.mapCredit} no-effect`} href="https://simplemaps.com/svg/country/ph" target="_blank" rel="noreferrer">
-                            Map by Simplemaps
-                        </a>
-                    </div>
+                    <MapViewport key={mapSession} mapRef={mapRef} selected={selected} onSelect={setSelected} />
 
                     <div className={styles.sidebar}>
                         <div id="map-language-details">
