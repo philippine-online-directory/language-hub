@@ -53,10 +53,7 @@ export default function LanguageDetailPage() {
     const [translationsOpen, setTranslationsOpen] = useState(true);
     const [expandedId, setExpandedId] = useState(null);
 
-    const [mounted, setMounted] = useState(false);
     const debouncedSearch = useDebounce(searchQuery, 400);
-
-    useEffect(() => { setMounted(true); }, []);
 
     useEffect(() => {
         if (!langLoading && (langError || !language)) {
@@ -195,8 +192,7 @@ export default function LanguageDetailPage() {
 
     if (langLoading) {
         return (
-            <div className={`${styles.languageDetailPage} ${mounted ? styles.mounted : ''}`}>
-                <div className={styles.backgroundPattern} />
+            <div className={styles.languageDetailPage}>
                 <div className={styles.container}>
                     <LoadingSkeleton variant="dictionary" label="Loading dictionary" />
                 </div>
@@ -206,8 +202,7 @@ export default function LanguageDetailPage() {
 
     if (langError || !language) {
         return (
-            <div className={`${styles.languageDetailPage} ${mounted ? styles.mounted : ''}`}>
-                <div className={styles.backgroundPattern} />
+            <div className={styles.languageDetailPage}>
                 <div className={styles.container}>
                     <div className={styles.errorCard}>
                         <svg viewBox="0 0 20 20" fill="currentColor" className={styles.errorIcon}>
@@ -229,111 +224,72 @@ export default function LanguageDetailPage() {
         : null;
 
     return (
-        <div className={`${styles.languageDetailPage} ${mounted ? styles.mounted : ''}`}>
-            <div className={styles.backgroundPattern} />
+        <div className={styles.languageDetailPage}>
+            <main className={styles.container}>
+                <Link to="/languages" className={`${styles.backLink} no-effect`}>← All dictionaries</Link>
 
-            <div className={styles.container}>
-
-                {}
                 <header className={styles.header}>
-
-                    {}
                     <div className={styles.headerContent}>
-                        <div className={styles.languageNameRow}>
-                            <h1 className={styles.languageName}>{language.name}</h1>
-                            {completionPct !== null && (
-                                <span className={styles.completionBadge}>{completionPct}% complete</span>
-                            )}
-                        </div>
+                        <h1 className={styles.languageName}>{language.name}</h1>
                         <div className={styles.meta}>
                             {language.isoCode && <span className={styles.isoCode}>{language.isoCode.toUpperCase()}</span>}
                             {language.speakerCount != null && language.speakerCount > 0 && (
-                                <span className={styles.speakerCount}>
+                                <span>
                                     {language.speakerCount.toLocaleString()} speakers
                                 </span>
                             )}
+                            {completionPct !== null && <span>{completionPct}% of core words recorded</span>}
                         </div>
-                        {(language.preservationNote || language.culturalBackground) && (
-                            <div className={styles.languageNotes}>
-                                {language.preservationNote && (
-                                    <section className={styles.languageNoteBlock}>
-                                        <h2 className={styles.languageNoteHeading}>Preservation note</h2>
-                                        <p className={styles.languageNoteText}>{language.preservationNote}</p>
-                                    </section>
-                                )}
-                                {language.culturalBackground && (
-                                    <section className={styles.languageNoteBlock}>
-                                        <h2 className={styles.languageNoteHeading}>Cultural background</h2>
-                                        <p className={styles.languageNoteText}>{language.culturalBackground}</p>
-                                    </section>
-                                )}
-                            </div>
-                        )}
                     </div>
 
-                    {}
-                    <div className={styles.headerActions}>
-                        <Button variant="primary" onClick={() => navigate('/contribute')}>
-                            Contribute Word
-                        </Button>
-                    </div>
+                    <Button variant="secondary" onClick={() => navigate('/contribute')}>
+                        Contribute a word
+                    </Button>
 
-                    {}
-                    {hasContributors && (
-                        <div className={styles.podiumSection}>
-                            <p className={styles.podiumSectionTitle}>🏆 Top Contributors</p>
-                            <div className={styles.contributorsPodium}>
-                                {language.topContributors.map((contributor, index) => {
-                                    const rank = index + 1;
-                                    const rankMeta = [
-                                        { label: '1st', colorClass: styles.rankGold },
-                                        { label: '2nd', colorClass: styles.rankSilver },
-                                        { label: '3rd', colorClass: styles.rankBronze },
-                                    ][index];
+                    {(language.preservationNote || language.culturalBackground || hasContributors) && (
+                        <details className={styles.aboutLanguage}>
+                            <summary>About this language</summary>
+                            {(language.preservationNote || language.culturalBackground) && (
+                                <div className={styles.languageNotes}>
+                                    {language.preservationNote && (
+                                        <section>
+                                            <h2 className={styles.languageNoteHeading}>Preservation note</h2>
+                                            <p className={styles.languageNoteText}>{language.preservationNote}</p>
+                                        </section>
+                                    )}
+                                    {language.culturalBackground && (
+                                        <section>
+                                            <h2 className={styles.languageNoteHeading}>Cultural background</h2>
+                                            <p className={styles.languageNoteText}>{language.culturalBackground}</p>
+                                        </section>
+                                    )}
+                                </div>
+                            )}
 
-                                    const cardContent = (
-                                        <>
-                                            <span className={`${styles.rankBadge} ${rankMeta.colorClass}`}>
-                                                {rankMeta.label}
-                                            </span>
-                                            <span className={styles.contributorName}>
-                                                {contributor.username}
-                                            </span>
-                                            <span className={styles.contributorCount}>
-                                                {contributor.count} {contributor.count === 1 ? 'word' : 'words'}
-                                            </span>
-                                        </>
-                                    );
-
-                                    return contributor.id ? (
-                                        <Link
-                                            key={contributor.id ?? index}
-                                            to={`/profile/${contributor.id}`}
-                                            className={`${styles.podiumCard} ${styles[`podiumRank${rank}`]}`}
-                                            title={`View ${contributor.username}'s profile`}
-                                        >
-                                            {cardContent}
-                                        </Link>
-                                    ) : (
-                                        <div
-                                            key={index}
-                                            className={`${styles.podiumCard} ${styles[`podiumRank${rank}`]} ${styles.podiumCardDeleted}`}
-                                        >
-                                            {cardContent}
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                        </div>
+                            {hasContributors && (
+                                <section>
+                                    <h2 className={styles.languageNoteHeading}>Top contributors</h2>
+                                    <ol className={styles.contributorList}>
+                                        {language.topContributors.map((contributor, index) => (
+                                            <li key={contributor.id ?? index}>
+                                                {contributor.id ? (
+                                                    <Link to={`/profile/${contributor.id}`} className="no-effect">
+                                                        {contributor.username}
+                                                    </Link>
+                                                ) : contributor.username}
+                                                {' · '}{contributor.count} {contributor.count === 1 ? 'word' : 'words'}
+                                            </li>
+                                        ))}
+                                    </ol>
+                                </section>
+                            )}
+                        </details>
                     )}
                 </header>
 
-                {}
-                <section className={styles.translationsSection}>
-
-                    {}
+                <section>
                     <div className={styles.sectionHeadingRow}>
-                        <h2 className={styles.sectionTitle}>Words &amp; Phrases</h2>
+                        <h2 className={styles.sectionTitle}>Words and phrases</h2>
                         {activeFilterCount > 0 && (
                             <button className={styles.resetBtn} onClick={handleResetFilters}>
                                 <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12">
@@ -345,25 +301,28 @@ export default function LanguageDetailPage() {
                         )}
                     </div>
 
-                    {}
                     <div className={styles.controlPanel}>
-
-                        {}
-                        <div className={styles.controlRow}>
-
-                            {}
+                        <div className={styles.searchRow}>
+                            <Input
+                                id="word-search"
+                                label="Search this dictionary"
+                                type="search"
+                                value={searchQuery}
+                                onChange={(event) => setSearchQuery(event.target.value)}
+                                className={styles.searchInput}
+                            />
                             <div className={styles.controlGroup}>
-                                <label className={styles.controlLabel}>Search by</label>
+                                <label htmlFor="word-search-mode" className={styles.controlLabel}>Search in</label>
                                 <div className={styles.selectWrapper}>
                                     <select
                                         className={styles.select}
                                         value={searchMode}
                                         onChange={e => { setSearchMode(e.target.value); setSearchQuery(''); }}
-                                        aria-label="Search mode"
+                                        id="word-search-mode"
                                     >
                                         {[
-                                            { value: 'text', label: `Search by ${language.name} word` },
-                                            { value: 'definition', label: 'Search by English word' },
+                                            { value: 'text', label: language.name },
+                                            { value: 'definition', label: 'English' },
                                         ].map(o => (
                                             <option key={o.value} value={o.value}>{o.label}</option>
                                         ))}
@@ -373,93 +332,69 @@ export default function LanguageDetailPage() {
                                     </svg>
                                 </div>
                             </div>
-
-                            {}
-                            <div className={styles.controlGroup}>
-                                <label className={styles.controlLabel}>Sort</label>
-                                <div className={styles.selectWrapper}>
-                                    <select
-                                        className={`${styles.select} ${sortBy !== 'alpha-asc' ? styles.selectActive : ''}`}
-                                        value={sortBy}
-                                        onChange={e => setSortBy(e.target.value)}
-                                        aria-label="Sort order"
-                                    >
-                                        {SORT_OPTIONS.map(o => (
-                                            <option key={o.value} value={o.value}>{o.label}</option>
-                                        ))}
-                                    </select>
-                                    <svg className={styles.selectChevron} viewBox="0 0 20 20" fill="currentColor">
-                                        <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
-                                    </svg>
-                                </div>
-                            </div>
-
-                            {}
-                            <div className={styles.controlGroup}>
-                                <label className={styles.controlLabel}>Status</label>
-                                <div className={styles.selectWrapper}>
-                                    <select
-                                        className={`${styles.select} ${statusMode !== 'ALL' ? styles.selectActive : ''}`}
-                                        value={statusMode}
-                                        onChange={e => setStatusMode(e.target.value)}
-                                        aria-label="Verification status"
-                                    >
-                                        {STATUS_OPTIONS.map(o => (
-                                            <option key={o.value} value={o.value}>{o.label}</option>
-                                        ))}
-                                    </select>
-                                    <svg className={styles.selectChevron} viewBox="0 0 20 20" fill="currentColor">
-                                        <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
-                                    </svg>
-                                </div>
-                            </div>
-
-                            {}
-                            <div className={styles.controlGroup}>
-                                <label className={styles.controlLabel}>Core words</label>
-                                <label className={`${styles.toggleWrapper} ${coreWordsOnly ? styles.toggleWrapperOn : ''}`}>
-                                    <input
-                                        type="checkbox"
-                                        className={styles.toggleInput}
-                                        checked={coreWordsOnly}
-                                        onChange={e => setCoreWordsOnly(e.target.checked)}
-                                        aria-label="Show core words only"
-                                    />
-                                    <span className={styles.toggleSlider} />
-                                    <span className={styles.toggleText}>
-                                        {coreWordsOnly ? 'On' : 'Off'}
-                                    </span>
-                                </label>
-                            </div>
                         </div>
 
-                        {}
-                        <div className={styles.searchRow}>
-                            <div className={styles.searchInputWrapper}>
-                                <Input
-                                    type="text"
-                                    value={searchQuery}
-                                    onChange={e => setSearchQuery(e.target.value)}
-                                    placeholder={searchMode === 'text' ? 'Search words…' : 'Search definitions…'}
-                                    className={styles.searchInput}
-                                />
-                                {searchQuery && (
-                                    <button
-                                        className={styles.clearSearch}
-                                        onClick={() => setSearchQuery('')}
-                                        aria-label="Clear search"
-                                        type="button"
-                                    >
-                                        <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
-                                            <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+                        <details className={styles.filters}>
+                            <summary>Filters and sorting</summary>
+                            <div className={styles.controlRow}>
+                                <div className={styles.controlGroup}>
+                                    <label htmlFor="word-sort" className={styles.controlLabel}>Sort</label>
+                                    <div className={styles.selectWrapper}>
+                                        <select
+                                            className={`${styles.select} ${sortBy !== 'alpha-asc' ? styles.selectActive : ''}`}
+                                            value={sortBy}
+                                            onChange={e => setSortBy(e.target.value)}
+                                            id="word-sort"
+                                        >
+                                            {SORT_OPTIONS.map(o => (
+                                                <option key={o.value} value={o.value}>{o.label}</option>
+                                            ))}
+                                        </select>
+                                        <svg className={styles.selectChevron} viewBox="0 0 20 20" fill="currentColor">
+                                            <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
                                         </svg>
-                                    </button>
-                                )}
+                                    </div>
+                                </div>
+
+                                <div className={styles.controlGroup}>
+                                    <label htmlFor="word-status" className={styles.controlLabel}>Verification status</label>
+                                    <div className={styles.selectWrapper}>
+                                        <select
+                                            className={`${styles.select} ${statusMode !== 'ALL' ? styles.selectActive : ''}`}
+                                            value={statusMode}
+                                            onChange={e => setStatusMode(e.target.value)}
+                                            id="word-status"
+                                        >
+                                            {STATUS_OPTIONS.map(o => (
+                                                <option key={o.value} value={o.value}>{o.label}</option>
+                                            ))}
+                                        </select>
+                                        <svg className={styles.selectChevron} viewBox="0 0 20 20" fill="currentColor">
+                                            <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <div className={styles.controlGroup}>
+                                    <span className={styles.controlLabel}>Core words only</span>
+                                    <label className={`${styles.toggleWrapper} ${coreWordsOnly ? styles.toggleWrapperOn : ''}`}>
+                                        <input
+                                            type="checkbox"
+                                            className={styles.toggleInput}
+                                            checked={coreWordsOnly}
+                                            onChange={e => setCoreWordsOnly(e.target.checked)}
+                                            aria-label="Show core words only"
+                                        />
+                                        <span className={styles.toggleSlider} />
+                                        <span className={styles.toggleText}>
+                                            {coreWordsOnly ? 'On' : 'Off'}
+                                        </span>
+                                    </label>
+                                </div>
                             </div>
-                        </div>
+                        </details>
                     </div>
 
-                    {}
                     <div className={styles.iconLegend}>
                         <div className={styles.legendItem}>
                             <span className={styles.legendCheckmark}>✓</span>
@@ -471,25 +406,22 @@ export default function LanguageDetailPage() {
                                 <line x1="12" y1="9" x2="12" y2="13" />
                                 <line x1="12" y1="17" x2="12.01" y2="17" />
                             </svg>
-                            <span className={styles.legendText}>Missing pronunciation or part of speech — expand the card to contribute details</span>
+                            <span className={styles.legendText}>Missing pronunciation or part of speech</span>
                         </div>
                         <div className={styles.legendItem}>
                             <svg className={styles.legendHint} width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <path d="M15 15l-2 5L9 9l11 4-5 2z" />
                                 <path d="M15 15l-2 5L9 9l11 4-5 2z" />
                             </svg>
-                            <span className={styles.legendText}>Hover over a card and click "See details" to view translation info</span>
+                            <span className={styles.legendText}>Select Quick view to see more about a word.</span>
                         </div>
                     </div>
 
-                    {}
                     <div className={styles.columnsGrid}>
-
-                        {}
                         <div className={styles.column}>
                             <div className={styles.columnHeader}>
                                 <h3 className={styles.columnTitle}>
-                                    Existing Translations
+                                    Dictionary entries
                                     {pagination && <span className={styles.columnCount}>({pagination.total.toLocaleString()})</span>}
                                 </h3>
                                 <button
@@ -568,7 +500,7 @@ export default function LanguageDetailPage() {
                         <MissingWordsSidebar slug={slug} onWordClick={handleMissingWordClick} />
                     </div>
                 </section>
-            </div>
+            </main>
         </div>
     );
 }

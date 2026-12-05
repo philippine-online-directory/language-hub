@@ -1,6 +1,6 @@
 /* Global design system */
 
-@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Public+Sans:ital,wght@0,300..800;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400..700&family=Source+Sans+3:ital,wght@0,400..750;1,400..700&display=swap');
 
 * {
   box-sizing: border-box;
@@ -9,45 +9,44 @@
 }
 
 :root {
-  --font-serif: 'Merriweather', Georgia, Cambria, 'Times New Roman', serif;
-  --font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --gray-500: #6B7280;
-  --gray-200: #DDE2EC;
+  --gray-200: #dedbd2;
+  --gray-500: #6b6c65;
+  --accent: #234760;
+  --accent-rgb: 35, 71, 96;
+  --accent-hover: #19374e;
+  --accent-text: var(--accent);
+  --brand-red: #9f5143;
+  --highlight-rgb: 198, 151, 67;
+  --shadow-rgb: 34, 39, 37;
 
-  /* Philippine flag */
-  --ph-blue: #0038A8;
-  --ph-red: #CE1126;
-  --ph-yellow: #FCD116;
-
-  /* Accent roles: blue acts, red marks the brand, yellow highlights */
-  --accent: #0038A8;
-  --accent-rgb: 0, 56, 168;
-  --accent-hover: #002D88;
-  --accent-deep: #001F5E;
-  --accent-text: #0038A8;
-  --brand-red: #CE1126;
-  --highlight-rgb: 252, 209, 22;
-  --shadow-rgb: 14, 26, 60;
-
-  /* Semantic tokens — light mode */
-  --bg-body: #F4F6FA;
-  --bg-surface: rgba(255, 255, 255, 0.96);
-  --bg-elevated: #ffffff;
-  --text-primary: #0E1A3C;
-  --text-secondary: #56607A;
-  --text-muted: #3A4560;
-  --text-placeholder: #8A93A8;
-  --border: #DDE2EC;
-  --border-rgba: rgba(221, 226, 236, 0.9);
+  --bg-body: #f7f6f0;
+  --bg-surface: #fffefa;
+  --bg-elevated: #fffefa;
+  --bg-subtle: #eeeee7;
+  --text-primary: #232924;
+  --text-secondary: #565b53;
+  --text-muted: #454b43;
+  --text-placeholder: #62675e;
+  --border: #d9d8ce;
+  --border-rgba: var(--border);
+  --border-control: #83897f;
   --heading-color: var(--text-primary);
-  --scrollbar-track: #F4F6FA;
-  --input-bg: #ffffff;
-  --input-bg-focus: #ffffff;
-  --disabled-bg: #EEF1F6;
-  --stripe-bg: rgba(var(--shadow-rgb), 0.025);
-}
+  --scrollbar-track: var(--bg-body);
+  --input-bg: var(--bg-surface);
+  --input-bg-focus: var(--bg-elevated);
+  --disabled-bg: var(--bg-subtle);
+  --stripe-bg: rgba(var(--shadow-rgb), 0.04);
+  --danger: #a33333;
+  --danger-bg: #fbefeb;
 
+  --radius-control: 5px;
+  --radius-panel: 8px;
+  --content-width: 68rem;
+  --page-gutter: clamp(1rem, 4vw, 2.5rem);
+}
 
 body {
   font-family: var(--font-sans);
@@ -61,7 +60,7 @@ body {
 }
 
 #root {
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   position: relative;
@@ -121,12 +120,9 @@ a:not(.no-effect):hover::after {
   background: var(--accent-text);
 }
 
-/* Enhanced Focus States with Glow */
-*:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--bg-elevated),
-              0 0 0 4px var(--accent-text);
-  transition: box-shadow 0.3s ease;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 /* Floating Animation Keyframes */
@@ -199,13 +195,36 @@ a:not(.no-effect):hover::after {
   }
 }
 
-/* Page Transition Animations */
+.skip-link {
+  position: fixed;
+  z-index: 250;
+  top: 0.75rem;
+  left: var(--page-gutter);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
+  color: var(--accent-text);
+  text-decoration: underline;
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+#main-content {
+  scroll-margin-top: 120px;
+}
+
+#main-content:focus {
+  outline: none;
+}
+
 .page-enter {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  animation: pageEnter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .route-skeleton {
@@ -217,17 +236,6 @@ a:not(.no-effect):hover::after {
 .route-skeleton--word-entry {
   width: min(100% - 48px, 980px);
   padding: 40px 0 88px;
-}
-
-@keyframes pageEnter {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 /* Glassmorphism utility class */
@@ -253,13 +261,7 @@ a:not(.no-effect):hover::after {
   }
 }
 
-/* Selection styling */
 ::selection {
-  background: var(--ph-yellow);
-  color: #0E1A3C;
-}
-
-::-moz-selection {
-  background: var(--ph-yellow);
-  color: #0E1A3C;
+  background: #ead9ae;
+  color: var(--text-primary);
 }

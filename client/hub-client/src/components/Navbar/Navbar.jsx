@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import Button from '../Button/Button';
 import styles from './Navbar.module.css';
@@ -46,94 +46,52 @@ function ContributeModal({ onClose, onLogin, onRegister }) {
     );
 }
 
-function NavItem({ to, title, description, onClick }) {
-    const content = (
-        <>
-            <span className={styles.itemCopy}>
-                <span className={styles.itemTitle}>{title}</span>
-                <span className={styles.itemDescription}>{description}</span>
-            </span>
-            <svg className={styles.itemArrow} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-                <path d="M4 10h11M11 6l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-        </>
-    );
-
-    if (to) {
-        return (
-            <Link to={to} className={styles.dropdownLink} onClick={onClick}>
-                {content}
-            </Link>
-        );
-    }
-
-    return (
-        <button type="button" className={styles.dropdownLink} onClick={onClick}>
-            {content}
-        </button>
-    );
-}
-
-function NavMenu({
-    id,
-    label,
-    description,
-    active,
-    open,
-    onOpen,
-    onClose,
-    onToggle,
-    triggerRef,
-    children,
-}) {
-    const handleMouseEnter = () => {
-        if (window.matchMedia('(hover: hover)').matches) onOpen();
-    };
-
-    const handleMouseLeave = (event) => {
-        if (!event.currentTarget.contains(document.activeElement)) onClose();
-    };
-
-    const handleBlur = (event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) onClose();
-    };
-
+function NavMenu({ id, label, active, open, onToggle, onClose, triggerRef, children }) {
     return (
         <li
-            className={`${styles.menu} ${open ? styles.menuOpen : ''}`}
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-            onBlur={handleBlur}
+            className={styles.menu}
+            onBlur={(event) => {
+                if (open && !event.currentTarget.contains(event.relatedTarget)) onClose();
+            }}
         >
             <button
                 ref={triggerRef}
                 type="button"
-                className={`${styles.menuTrigger} ${active ? styles.active : ''}`}
+                className={`${styles.navItem} ${active ? styles.active : ''}`}
                 aria-expanded={open}
                 aria-controls={`nav-${id}-panel`}
                 onClick={onToggle}
             >
-                <span>{label}</span>
+                {label}
                 <svg className={styles.chevron} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
                     <path d="m4 6 4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
             </button>
-
-            <div
-                id={`nav-${id}-panel`}
-                className={styles.dropdown}
-                aria-hidden={!open}
-            >
-                <div className={styles.dropdownHeading}>
-                    <span>{label}</span>
-                    <p>{description}</p>
-                </div>
-                <div className={styles.dropdownLinks}>
-                    {children}
-                </div>
-            </div>
+            <ul id={`nav-${id}-panel`} className={styles.dropdown} hidden={!open}>
+                {children}
+            </ul>
         </li>
     );
+}
+
+function NavItem({ to, children, onClick }) {
+    return (
+        <li>
+            {to ? (
+                <NavLink to={to} className={`${styles.dropdownLink} no-effect`} onClick={onClick}>
+                    {children}
+                </NavLink>
+            ) : (
+                <button type="button" className={styles.dropdownLink} onClick={onClick}>
+                    {children}
+                </button>
+            )}
+        </li>
+    );
+}
+
+function navLinkClass({ isActive }) {
+    return `${styles.navItem} ${isActive ? styles.active : ''} no-effect`;
 }
 
 export default function Navbar() {
@@ -172,7 +130,6 @@ export default function Navbar() {
     }, [openMenu]);
 
     const closeMenu = () => setOpenMenuState(null);
-    const openCategory = (id) => setOpenMenuState({ id, path: location.pathname });
     const toggleCategory = (id) => {
         setOpenMenuState(openMenu === id ? null : { id, path: location.pathname });
     };
@@ -203,63 +160,50 @@ export default function Navbar() {
         <>
             <nav className={styles.navbar} aria-label="Primary navigation" ref={navRef}>
                 <div className={styles.container}>
-                    <Link to="/" className={styles.logo} onClick={closeMenu}>
-                        <span className={styles.logoText}>Philippine Online</span>
-                        <span className={styles.logoAccent}>Dictionary</span>
+                    <Link to="/" className={`${styles.logo} no-effect`} onClick={closeMenu}>
+                        <img src="/favicon-96x96.png" width="36" height="36" alt="" />
+                        <span>Philippine Online<br />Dictionary</span>
                     </Link>
 
                     <ul className={styles.navLinks}>
+                        <li>
+                            <NavLink to="/languages" className={navLinkClass} onClick={closeMenu}>Dictionaries</NavLink>
+                        </li>
+                        <li>
+                            <NavLink to="/translate" className={navLinkClass} onClick={closeMenu}>Translator</NavLink>
+                        </li>
                         <NavMenu
                             id="explore"
                             label="Explore"
-                            description="Learn, practise, and meet the community."
-                            active={isSectionActive('/sets', '/users', '/site-guide', '/about')}
+                            active={isSectionActive('/common-words', '/sets', '/users', '/site-guide', '/about')}
                             open={openMenu === 'explore'}
-                            onOpen={() => openCategory('explore')}
                             onClose={closeMenu}
                             onToggle={() => toggleCategory('explore')}
                             triggerRef={(node) => { triggerRefs.current.explore = node; }}
                         >
-                            <NavItem to="/sets" title="Sets & games" description="Build vocabulary through study sets and games." onClick={closeMenu} />
-                            <NavItem to="/users" title="Community" description="Find learners and language contributors." onClick={closeMenu} />
-                            <NavItem to="/site-guide" title="Site guide" description="See how each part of the dictionary works." onClick={closeMenu} />
-                            <NavItem to="/about" title="About" description="Read about the project and its purpose." onClick={closeMenu} />
-                        </NavMenu>
-
-                        <NavMenu
-                            id="dictionaries"
-                            label="Dictionaries"
-                            description="Browse Philippine languages and look up words."
-                            active={isSectionActive('/languages', '/translate', '/common-words')}
-                            open={openMenu === 'dictionaries'}
-                            onOpen={() => openCategory('dictionaries')}
-                            onClose={closeMenu}
-                            onToggle={() => toggleCategory('dictionaries')}
-                            triggerRef={(node) => { triggerRefs.current.dictionaries = node; }}
-                        >
-                            <NavItem to="/languages" title="Browse dictionaries" description="Choose a language and search its entries." onClick={closeMenu} />
-                            <NavItem to="/translate" title="Translator" description="Translate words between available languages." onClick={closeMenu} />
-                            <NavItem to="/common-words" title="Common words" description="Compare everyday words across languages." onClick={closeMenu} />
+                            <NavItem to="/common-words" onClick={closeMenu}>Common words</NavItem>
+                            <NavItem to="/sets" onClick={closeMenu}>Sets &amp; games</NavItem>
+                            <NavItem to="/users" onClick={closeMenu}>Community</NavItem>
+                            <NavItem to="/site-guide" onClick={closeMenu}>Site guide</NavItem>
+                            <NavItem to="/about" onClick={closeMenu}>About</NavItem>
                         </NavMenu>
 
                         <NavMenu
                             id="contribute"
                             label="Contribute"
-                            description="Help make the dictionaries more complete."
                             active={isSectionActive('/contribute', '/contributions', '/admin')}
                             open={openMenu === 'contribute'}
-                            onOpen={() => openCategory('contribute')}
                             onClose={closeMenu}
                             onToggle={() => toggleCategory('contribute')}
                             triggerRef={(node) => { triggerRefs.current.contribute = node; }}
                         >
-                            <NavItem title="Add translations" description="Share words and definitions you know." onClick={handleContributeClick} />
+                            <NavItem onClick={handleContributeClick}>Add translations</NavItem>
                             {!authLoading && user && (
                                 <>
-                                    <NavItem to="/contributions" title="My words" description="Review the translations you have submitted." onClick={closeMenu} />
-                                    <NavItem to="/contribute/bulk" title="Bulk upload" description="Add several translations from one file." onClick={closeMenu} />
+                                    <NavItem to="/contributions" onClick={closeMenu}>My words</NavItem>
+                                    <NavItem to="/contribute/bulk" onClick={closeMenu}>Bulk upload</NavItem>
                                     {user.role === 'ADMIN' && (
-                                        <NavItem to="/admin" title="Admin tools" description="Manage languages, entries, and imports." onClick={closeMenu} />
+                                        <NavItem to="/admin" onClick={closeMenu}>Admin tools</NavItem>
                                     )}
                                 </>
                             )}
@@ -268,7 +212,7 @@ export default function Navbar() {
 
                     {!authLoading && user && (
                         <div className={styles.actions}>
-                            <Link to="/profile/me" className={styles.profileButton} onClick={closeMenu} aria-label={`Open ${user.username}'s account`}>
+                            <Link to="/profile/me" className={`${styles.profileButton} no-effect`} onClick={closeMenu} aria-label={`Open ${user.username}'s account`}>
                                 <span className={styles.avatar} aria-hidden="true">
                                     {user.username.charAt(0).toUpperCase()}
                                 </span>
@@ -288,6 +232,9 @@ export default function Navbar() {
                                 <span>Log out</span>
                             </button>
                         </div>
+                    )}
+                    {!authLoading && !user && (
+                        <NavLink to="/login" className={`${styles.login} no-effect`} onClick={closeMenu}>Log in</NavLink>
                     )}
                 </div>
             </nav>

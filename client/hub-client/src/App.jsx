@@ -85,9 +85,10 @@ function AppContent(){
     return (
         <>
             <SeoUpdater />
+            <a className="skip-link no-effect" href="#main-content">Skip to content</a>
             <Navbar />
             <Suspense fallback={<RouteLoading variant={isWordEntry ? 'wordEntry' : undefined} />}>
-                <div key={location.pathname} className="page-enter">
+                <div key={location.pathname} className="page-enter" id="main-content" tabIndex={-1}>
                     <Routes>
                     {/* Public Routes */}
                     <Route path="/" element={<HomePage />} />

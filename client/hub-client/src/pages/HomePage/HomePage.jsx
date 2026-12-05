@@ -1,49 +1,42 @@
-import { useNavigate } from 'react-router-dom';
-import Button from '../../components/Button/Button';
+import { Link } from 'react-router-dom';
 import Translator from '../../components/Translator/Translator';
 import styles from './HomePage.module.css';
 
 export default function HomePage() {
-    const navigate = useNavigate();
-
     return (
-        <div className={styles.homePage}>
-            <section className={styles.hero}>
-                <div className={styles.heroContent}>
-                    <div className={styles.heroTextWrapper}>
-                        <h1 className={styles.heroTitle}>
-                            Philippine Online Dictionary
-                        </h1>
-                        <p className={styles.heroSubtitle}>
-                            Preserve endangered languages through shared learning.
-                            Explore words from languages across the <strong>Philippines</strong>.
-                        </p>
-                        <div className={styles.heroActions}>
-                            <Button
-                                variant="primary"
-                                onClick={() => navigate('/languages')}
-                            >
-                                Explore Dictionaries
-                            </Button>
-                            <Button
-                                variant="secondary"
-                                onClick={() => navigate('/contribute')}
-                            >
-                                Contribute to a dictionary
-                            </Button>
-                        </div>
-                    </div>
-                    <section className={styles.translatorSection}>
-                        <div className={styles.translatorSectionHeader}>
-                            <h2 className={styles.translatorTitle}>Try the Translator</h2>
-                            <p className={styles.translatorSubtitle}>
-                                Look up a single word across Philippine languages, powered entirely by community contributions.
-                            </p>
-                        </div>
-                        <Translator compact />
-                    </section>
+        <main className={styles.homePage}>
+            <header className={styles.intro}>
+                <div className={styles.introContent}>
+                    <h1 className={styles.title}>Philippine Online Dictionary</h1>
+                    <p className={styles.description}>
+                        Explore community-built dictionaries that help keep endangered Philippine languages in use.
+                    </p>
+                    <Link to="/languages" className={`${styles.browseLink} no-effect`}>
+                        Browse dictionaries <span aria-hidden="true">→</span>
+                    </Link>
                 </div>
+                <div className={styles.map} aria-hidden="true" />
+            </header>
+
+            <section className={styles.lookup} aria-labelledby="lookup-heading">
+                <h2 id="lookup-heading" className={styles.sectionTitle}>Translate a word</h2>
+                <p className={styles.sectionDescription}>
+                    Choose a Philippine language and type a word to look it up.
+                </p>
+                <Translator compact />
             </section>
-        </div>
+
+            <section className={styles.contribute} aria-labelledby="contribute-heading">
+                <div>
+                    <h2 id="contribute-heading" className={styles.sectionTitle}>Help document a language</h2>
+                    <p className={styles.sectionDescription}>
+                        Share a word you know to help others learn it.
+                    </p>
+                </div>
+                <Link to="/contribute" className={`${styles.contributeLink} no-effect`}>
+                    Contribute a translation <span aria-hidden="true">→</span>
+                </Link>
+            </section>
+        </main>
     );
 }
