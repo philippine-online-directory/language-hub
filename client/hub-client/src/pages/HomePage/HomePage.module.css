@@ -6,10 +6,10 @@
 
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(14rem, 31%);
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 39%);
   align-items: center;
   gap: 1.5rem;
-  padding-block: clamp(2rem, 5vw, 4rem);
+  padding-block: clamp(1.75rem, 3vw, 2.25rem);
   border-bottom: 1px solid var(--border);
 }
 
@@ -50,18 +50,12 @@
   background: var(--accent);
   color: #fff;
   font-weight: 650;
+  transition: background-color 180ms ease, box-shadow 220ms ease;
 }
 
 .browseLink:hover {
   background: var(--accent-hover);
-}
-
-.map {
-  width: min(100%, 19.5rem);
-  aspect-ratio: 1;
-  justify-self: center;
-  background: #849b9f;
-  mask: url('/philippines.svg') center / contain no-repeat;
+  box-shadow: 0 3px 9px rgba(var(--accent-rgb), 0.18);
 }
 
 .lookup {
@@ -113,10 +107,7 @@
 @media (max-width: 660px) {
   .intro {
     grid-template-columns: 1fr;
-  }
-
-  .map {
-    display: none;
+    gap: 1rem;
   }
 }
 

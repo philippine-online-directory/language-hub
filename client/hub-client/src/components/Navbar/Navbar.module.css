@@ -111,6 +111,21 @@
   list-style: none;
 }
 
+.dropdown:not([hidden]) {
+  animation: dropdownIn 180ms ease-out both;
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .menu:last-child .dropdown {
   left: auto;
   right: 0;
@@ -239,9 +254,9 @@
 
 @media (max-width: 359px) {
   .navItem {
-    gap: 0.15rem;
-    padding-inline: 0.12rem;
-    font-size: 0.84rem;
+    gap: 0.12rem;
+    padding-inline: 0.075rem;
+    font-size: 0.8125rem;
   }
 
   .chevron {

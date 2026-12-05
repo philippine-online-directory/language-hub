@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import LanguageMap from '../../components/LanguageMap/LanguageMap';
 import Translator from '../../components/Translator/Translator';
 import styles from './HomePage.module.css';
 
@@ -15,7 +16,7 @@ export default function HomePage() {
                         Browse dictionaries <span aria-hidden="true">→</span>
                     </Link>
                 </div>
-                <div className={styles.map} aria-hidden="true" />
+                <LanguageMap />
             </header>
 
             <section className={styles.lookup} aria-labelledby="lookup-heading">

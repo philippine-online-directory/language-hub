@@ -10,7 +10,7 @@
   font: inherit;
   font-weight: 650;
   cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
 }
 
 .t {
@@ -49,6 +49,10 @@
   background: #832727;
 }
 
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
 .button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
@@ -75,4 +79,10 @@
 
 @keyframes spin {
   to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:active:not(:disabled) {
+    transform: none;
+  }
 }
