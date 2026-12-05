@@ -191,7 +191,7 @@ export default function Navbar() {
                         <NavMenu
                             id="contribute"
                             label="Contribute"
-                            active={isSectionActive('/contribute', '/contributions', '/admin')}
+                            active={isSectionActive('/contribute', '/contributions')}
                             open={openMenu === 'contribute'}
                             onClose={closeMenu}
                             onToggle={() => toggleCategory('contribute')}
@@ -202,9 +202,6 @@ export default function Navbar() {
                                 <>
                                     <NavItem to="/contributions" onClick={closeMenu}>My words</NavItem>
                                     <NavItem to="/contribute/bulk" onClick={closeMenu}>Bulk upload</NavItem>
-                                    {user.role === 'ADMIN' && (
-                                        <NavItem to="/admin" onClick={closeMenu}>Admin tools</NavItem>
-                                    )}
                                 </>
                             )}
                         </NavMenu>
@@ -212,6 +209,9 @@ export default function Navbar() {
 
                     {!authLoading && user && (
                         <div className={styles.actions}>
+                            {user.role === 'ADMIN' && (
+                                <NavLink to="/admin" className={navLinkClass} onClick={closeMenu}>Admin</NavLink>
+                            )}
                             <Link to="/profile/me" className={`${styles.profileButton} no-effect`} onClick={closeMenu} aria-label={`Open ${user.username}'s account`}>
                                 <span className={styles.avatar} aria-hidden="true">
                                     {user.username.charAt(0).toUpperCase()}
