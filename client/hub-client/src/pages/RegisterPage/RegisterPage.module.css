@@ -35,7 +35,7 @@
   padding: 48px;
   border-radius: 24px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08),
-              0 0 1px rgba(192, 118, 58, 0.2);
+              0 0 1px rgba(var(--accent-rgb), 0.2);
   border: 1px solid rgba(255, 255, 255, 0.8);
   position: relative;
   overflow: hidden;
@@ -49,7 +49,7 @@
   left: 0;
   right: 0;
   height: 4px;
-  background: #C0763A;
+  background: var(--accent);
 }
 
 .title {
@@ -74,8 +74,8 @@
 }
 
 .contributeNotice {
-  background: rgba(192, 118, 58, 0.1);
-  border: 1.5px solid rgba(192, 118, 58, 0.4);
+  background: rgba(var(--accent-rgb), 0.1);
+  border: 1.5px solid rgba(var(--accent-rgb), 0.4);
   color: #92400E;
   padding: 14px 16px;
   border-radius: 12px;
@@ -123,7 +123,7 @@
 }
 
 .link {
-  color: #C0763A;
+  color: var(--accent-text);
   font-weight: 500;
   position: relative;
   transition: color 0.3s ease;
@@ -136,12 +136,12 @@
   left: 0;
   width: 0;
   height: 2px;
-  background: #C0763A;
+  background: var(--accent);
   transition: width 0.3s ease;
 }
 
 .link:hover {
-  color: #D68A4F;
+  color: var(--accent-text);
 }
 
 .link:hover::after {

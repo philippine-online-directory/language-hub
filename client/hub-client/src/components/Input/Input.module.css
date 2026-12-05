@@ -38,10 +38,10 @@
 /* Focus state with glow */
 .input:focus {
   outline: none;
-  border-color: #C0763A;
+  border-color: var(--accent);
   background: var(--input-bg-focus);
-  box-shadow: 0 0 0 4px rgba(192, 118, 58, 0.1),
-              0 4px 12px rgba(192, 118, 58, 0.15);
+  box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.1),
+              0 4px 12px rgba(var(--accent-rgb), 0.15);
   transform: translateY(-1px);
 }
 
@@ -50,7 +50,7 @@
 }
 
 .input:focus ~ .label {
-  color: #C0763A;
+  color: var(--accent-text);
 }
 
 /* Animated border on focus */
@@ -148,9 +148,9 @@ textarea.input {
 .input:not(:placeholder-shown) ~ .floatingLabel {
   top: 0;
   font-size: 12px;
-  color: #C0763A;
+  color: var(--accent-text);
 }
 
 .required {
-  color: #C0763A;
+  color: var(--accent-text);
 }

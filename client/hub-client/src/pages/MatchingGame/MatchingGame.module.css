@@ -70,7 +70,7 @@
 .resultsStatValue {
     font-size: 28px;
     font-weight: 700;
-    color: #C0763A;
+    color: var(--accent-text);
     letter-spacing: -0.02em;
 }
 
@@ -177,8 +177,8 @@
 
 .statBox:hover {
   background: var(--bg-elevated);
-  border-color: rgba(192, 118, 58, 0.3);
-  box-shadow: 0 8px 24px rgba(192, 118, 58, 0.1);
+  border-color: rgba(var(--accent-rgb), 0.3);
+  box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.1);
   transform: translateY(-2px);
 }
 
@@ -194,7 +194,7 @@
 .statValue {
   font-size: 28px;
   font-weight: 600;
-  color: #C0763A;
+  color: var(--accent-text);
   font-family: var(--font-serif);
   line-height: 1;
 }
@@ -204,8 +204,8 @@
   text-align: center;
   padding: 32px;
   margin-bottom: 32px;
-  background: rgba(192, 118, 58, 0.1);
-  border: 2px solid #C0763A;
+  background: rgba(var(--accent-rgb), 0.1);
+  border: 2px solid var(--accent);
   border-radius: 16px;
   animation: celebrationPop 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -227,7 +227,7 @@
 .completeIcon {
   width: 48px;
   height: 48px;
-  color: #C0763A;
+  color: var(--accent-text);
   margin-bottom: 16px;
 }
 
@@ -285,9 +285,9 @@
 
 .matchCard:hover:not(.matched):not(.selected) {
   background: var(--bg-elevated);
-  border-color: rgba(192, 118, 58, 0.3);
+  border-color: rgba(var(--accent-rgb), 0.3);
   transform: translateY(-4px) rotateX(2deg);
-  box-shadow: 0 20px 60px rgba(192, 118, 58, 0.15);
+  box-shadow: 0 20px 60px rgba(var(--accent-rgb), 0.15);
 }
 
 .cardInner {
@@ -328,15 +328,15 @@
 }
 
 .wordCard .cardLabel {
-  color: #C0763A;
+  color: var(--accent-text);
 }
 
 /* Card States */
 .selected {
-  background: rgba(192, 118, 58, 0.15);
-  border: 2px solid #C0763A;
+  background: rgba(var(--accent-rgb), 0.15);
+  border: 2px solid var(--accent);
   transform: scale(1.05);
-  box-shadow: 0 12px 40px rgba(192, 118, 58, 0.2);
+  box-shadow: 0 12px 40px rgba(var(--accent-rgb), 0.2);
   animation: cardSelect 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -353,8 +353,8 @@
 }
 
 .matched {
-  background: rgba(192, 118, 58, 0.1);
-  border: 2px solid #C0763A;
+  background: rgba(var(--accent-rgb), 0.1);
+  border: 2px solid var(--accent);
   cursor: default;
   animation: cardMatch 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
@@ -379,7 +379,7 @@
 }
 
 .matched .cardContent {
-  color: #C0763A;
+  color: var(--accent-text);
 }
 
 .matchBadge {
@@ -388,7 +388,7 @@
   right: 8px;
   width: 28px;
   height: 28px;
-  background: #C0763A;
+  background: var(--accent);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -458,8 +458,8 @@
 .spinner {
   width: 48px;
   height: 48px;
-  border: 4px solid rgba(192, 118, 58, 0.1);
-  border-top-color: #C0763A;
+  border: 4px solid rgba(var(--accent-rgb), 0.1);
+  border-top-color: var(--accent);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -495,7 +495,7 @@
   .spinner {
     animation: none;
     border-top-color: transparent;
-    border-right-color: #C0763A;
+    border-right-color: var(--accent);
   }
 }
 

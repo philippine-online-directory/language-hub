@@ -80,7 +80,7 @@
 }
 
 .signInLink {
-  color: #C0763A;
+  color: var(--accent-text);
   font-weight: 600;
 }
 
@@ -103,8 +103,8 @@
 }
 
 .helpButton:hover {
-  color: #C0763A;
-  text-decoration-color: #C0763A;
+  color: var(--accent-text);
+  text-decoration-color: var(--accent-text);
 }
 
 .gamesGuide {
@@ -114,8 +114,8 @@
   align-items: center;
   padding: 22px 24px;
   margin-bottom: 36px;
-  background: rgba(192, 118, 58, 0.07);
-  border: 1px solid rgba(192, 118, 58, 0.18);
+  background: rgba(var(--accent-rgb), 0.07);
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
   border-radius: 12px;
   animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s backwards;
 }
@@ -125,7 +125,7 @@
   margin-bottom: 4px;
   font-size: 13px;
   font-weight: 700;
-  color: #C0763A;
+  color: var(--accent-text);
 }
 
 .guideText {
@@ -189,14 +189,14 @@
 
 .tab:hover {
   color: var(--text-primary);
-  background: rgba(192, 118, 58, 0.04);
+  background: rgba(var(--accent-rgb), 0.04);
   border-radius: 12px 12px 0 0;
 }
 
 .activeTab {
   color: var(--text-primary);
-  border-bottom-color: #C0763A;
-  background: rgba(192, 118, 58, 0.06);
+  border-bottom-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.06);
   border-radius: 12px 12px 0 0;
 }
 
@@ -208,7 +208,7 @@
 }
 
 .activeTab .tabIcon {
-  color: #C0763A;
+  color: var(--accent-text);
   transform: scale(1.1);
 }
 
@@ -263,7 +263,7 @@
 
 .setCard:hover {
   transform: translateY(-8px) rotateX(2deg);
-  box-shadow: 0 20px 60px rgba(192, 118, 58, 0.15);
+  box-shadow: 0 20px 60px rgba(var(--accent-rgb), 0.15);
 }
 
 .setHeader {
@@ -290,11 +290,11 @@
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  background: rgba(192, 118, 58, 0.1);
-  border: 1px solid #C0763A;
+  background: rgba(var(--accent-rgb), 0.1);
+  border: 1px solid var(--accent);
   border-radius: 8px;
   font-size: 12px;
-  color: #C0763A;
+  color: var(--accent-text);
   font-weight: 600;
   white-space: nowrap;
   flex-shrink: 0;
@@ -338,7 +338,7 @@
   width: 16px;
   height: 16px;
   flex-shrink: 0;
-  color: #C0763A;
+  color: var(--accent-text);
 }
 
 .gameAccess {
@@ -355,7 +355,7 @@
 .gameStatus {
   font-size: 13px;
   font-weight: 600;
-  color: #C0763A;
+  color: var(--accent-text);
 }
 
 .openSet {
@@ -407,19 +407,19 @@
 }
 
 .error {
-  background: rgba(192, 118, 58, 0.05);
-  border: 1px solid rgba(192, 118, 58, 0.2);
+  background: rgba(var(--accent-rgb), 0.05);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
   border-radius: 16px;
   padding: 40px 32px;
-  color: #C0763A;
+  color: var(--accent-text);
   font-size: 16px;
 }
 
 .loadingSpinner {
   width: 48px;
   height: 48px;
-  border: 4px solid rgba(192, 118, 58, 0.1);
-  border-top-color: #C0763A;
+  border: 4px solid rgba(var(--accent-rgb), 0.1);
+  border-top-color: var(--accent);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -454,7 +454,7 @@
   .loadingSpinner {
     animation: none;
     border-top-color: transparent;
-    border-right-color: #C0763A;
+    border-right-color: var(--accent);
   }
 }
 
@@ -553,7 +553,7 @@
 
   .activeTab {
     border-bottom-color: var(--border-rgba);
-    border-left-color: #C0763A;
+    border-left-color: var(--accent);
     border-radius: 0;
   }
 

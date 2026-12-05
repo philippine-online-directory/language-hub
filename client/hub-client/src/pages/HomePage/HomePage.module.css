@@ -53,7 +53,7 @@
 }
 
 .heroSubtitle strong {
-  color: #C0763A;
+  color: var(--accent-text);
   font-weight: 600;
 }
 
@@ -103,8 +103,8 @@
 
 .feature:hover {
   transform: translateY(-12px) rotateX(5deg);
-  box-shadow: 0 20px 60px rgba(192, 118, 58, 0.15);
-  border-color: rgba(192, 118, 58, 0.3);
+  box-shadow: 0 20px 60px rgba(var(--accent-rgb), 0.15);
+  border-color: rgba(var(--accent-rgb), 0.3);
 }
 
 .featureTitle {
@@ -163,7 +163,7 @@
   gap: 6px;
   font-size: 13px;
   font-weight: 600;
-  color: #C0763A;
+  color: var(--accent-text);
   background: none;
   border: none;
   cursor: pointer;
@@ -183,8 +183,8 @@
   background: var(--bg-surface);
   backdrop-filter: blur(20px);
   border-radius: 24px;
-  border: 1px solid rgba(192, 118, 58, 0.2);
-  box-shadow: 0 20px 60px rgba(192, 118, 58, 0.1);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  box-shadow: 0 20px 60px rgba(var(--accent-rgb), 0.1);
   position: relative;
   overflow: hidden;
   opacity: 0;

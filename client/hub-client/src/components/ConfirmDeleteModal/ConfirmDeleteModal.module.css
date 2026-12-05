@@ -11,11 +11,6 @@
   animation: overlayFadeIn 0.2s ease;
 }
 
-@media (prefers-color-scheme: dark) {
-  .overlay {
-    background: rgba(0, 0, 0, 0.7);
-  }
-}
 
 @keyframes overlayFadeIn {
   from { opacity: 0; }

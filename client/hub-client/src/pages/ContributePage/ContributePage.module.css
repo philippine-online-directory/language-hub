@@ -106,7 +106,7 @@
 }
 
 .sidebarStep--current {
-  background: rgba(192, 118, 58, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 
 .sidebarStepIcon {
@@ -128,7 +128,7 @@
 }
 
 .sidebarStep--current .sidebarStepIcon {
-  color: #C0763A;
+  color: var(--accent-text);
 }
 
 .sidebarStep--upcoming .sidebarStepIcon {
@@ -139,8 +139,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #C0763A;
-  box-shadow: 0 0 0 3px rgba(192, 118, 58, 0.2);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2);
 }
 
 .sidebarEmpty {
@@ -189,7 +189,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: #C0763A;
+  background: var(--accent);
 }
 
 /* ─── Step transitions ───────────────────────────────────── */
@@ -224,7 +224,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #C0763A;
+  color: var(--accent-text);
   display: block;
   margin-bottom: 4px;
 }
@@ -264,7 +264,7 @@
 }
 
 .required {
-  color: #C0763A;
+  color: var(--accent-text);
 }
 
 .optional {
@@ -291,8 +291,8 @@
 .select:focus,
 .textarea:focus {
   outline: none;
-  border-color: #C0763A;
-  box-shadow: 0 0 0 4px rgba(192, 118, 58, 0.1);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.1);
   transform: translateY(-1px);
 }
 
@@ -307,8 +307,8 @@
   align-items: center;
   gap: 7px;
   padding: 7px 10px;
-  background: rgba(192, 118, 58, 0.07);
-  border: 1px solid rgba(192, 118, 58, 0.2);
+  background: rgba(var(--accent-rgb), 0.07);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
   border-radius: 8px;
   color: #A65F2A;
   cursor: pointer;
@@ -321,8 +321,8 @@
 }
 
 .translationPrompt:hover {
-  background: rgba(192, 118, 58, 0.12);
-  border-color: rgba(192, 118, 58, 0.35);
+  background: rgba(var(--accent-rgb), 0.12);
+  border-color: rgba(var(--accent-rgb), 0.35);
   color: #8F4D20;
   transform: translateY(-1px);
 }
@@ -332,7 +332,7 @@
 }
 
 .translationPrompt:focus-visible {
-  outline: 3px solid rgba(192, 118, 58, 0.2);
+  outline: 3px solid rgba(var(--accent-rgb), 0.2);
   outline-offset: 2px;
 }
 
@@ -341,7 +341,7 @@
   flex-direction: column;
   gap: 8px;
   padding: 14px 0 0 18px;
-  border-left: 2px solid rgba(192, 118, 58, 0.28);
+  border-left: 2px solid rgba(var(--accent-rgb), 0.28);
   animation: translationFieldIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -377,14 +377,14 @@
 
 .fileInput:focus {
   outline: none;
-  border-color: #C0763A;
-  box-shadow: 0 0 0 4px rgba(192, 118, 58, 0.1);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.1);
 }
 
 .fileInput::file-selector-button {
   padding: 7px 14px;
   margin-right: 12px;
-  background: #C0763A;
+  background: var(--accent);
   color: white;
   border: none;
   border-radius: 8px;
@@ -395,7 +395,7 @@
 }
 
 .fileInput::file-selector-button:hover {
-  background: #A96432;
+  background: var(--accent-hover);
   transform: translateY(-1px);
 }
 
@@ -439,15 +439,15 @@
 
 .posChip:hover,
 .posChip:focus-visible {
-  border-color: #C0763A;
-  color: #C0763A;
+  border-color: var(--accent);
+  color: var(--accent-text);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(192, 118, 58, 0.1);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.1);
 }
 
 .posChipSelected {
-  border-color: #C0763A;
-  background: rgba(192, 118, 58, 0.08);
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.08);
   color: #92400E;
   font-weight: 600;
 }
@@ -511,13 +511,13 @@
 }
 
 .modeButton:hover {
-  background: rgba(192, 118, 58, 0.1);
-  color: #C0763A;
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent-text);
 }
 
 .modeButtonActive {
   background: var(--bg-elevated);
-  color: #C0763A;
+  color: var(--accent-text);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
 }
 
@@ -533,9 +533,9 @@
   font-size: 14px;
   color: var(--text-secondary);
   padding: 8px 12px;
-  background: rgba(192, 118, 58, 0.05);
+  background: rgba(var(--accent-rgb), 0.05);
   border-radius: 8px;
-  border-left: 3px solid #C0763A;
+  border-left: 3px solid var(--accent);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -732,9 +732,9 @@
 .previewDuration {
   font-size: 13px;
   padding: 3px 10px;
-  background: rgba(192, 118, 58, 0.1);
+  background: rgba(var(--accent-rgb), 0.1);
   border-radius: 6px;
-  color: #C0763A;
+  color: var(--accent-text);
   font-weight: 500;
 }
 
@@ -842,7 +842,7 @@
   height: 16px;
   margin-top: 3px;
   flex-shrink: 0;
-  accent-color: #C0763A;
+  accent-color: var(--accent);
   cursor: pointer;
 }
 
@@ -859,7 +859,7 @@
   padding: 0;
   font: inherit;
   font-size: inherit;
-  color: #C0763A;
+  color: var(--accent-text);
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
@@ -888,8 +888,8 @@
 }
 
 .bulkUploadPrompt {
-  border: 1px solid rgba(192, 118, 58, 0.22);
-  background: rgba(192, 118, 58, 0.06);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
+  background: rgba(var(--accent-rgb), 0.06);
   border-radius: 8px;
   padding: 16px;
   display: flex;
@@ -918,7 +918,7 @@
 .uploadProgressBar {
   width: 100%;
   height: 4px;
-  background: rgba(192, 118, 58, 0.2);
+  background: rgba(var(--accent-rgb), 0.2);
   border-radius: 2px;
   overflow: hidden;
   margin-top: 8px;
@@ -926,19 +926,19 @@
 
 .uploadProgressFill {
   height: 100%;
-  background: #C0763A;
+  background: var(--accent);
   border-radius: 2px;
   transition: width 0.3s ease;
-  box-shadow: 0 0 8px rgba(192, 118, 58, 0.5);
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.5);
 }
 
 /* ─── Banners ────────────────────────────────────────────── */
 
 .prefillBanner {
   padding: 13px 16px;
-  background: rgba(192, 118, 58, 0.08);
-  border: 1px solid rgba(192, 118, 58, 0.25);
-  border-left: 4px solid #C0763A;
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  border-left: 4px solid var(--accent);
   border-radius: 10px;
   color: #92400E;
   font-size: 14px;
@@ -1039,20 +1039,20 @@
     margin-top: 16px;
     width: 100%;
     padding: 11px 16px;
-    background: rgba(192, 118, 58, 0.07);
-    border: 1px solid rgba(192, 118, 58, 0.25);
+    background: rgba(var(--accent-rgb), 0.07);
+    border: 1px solid rgba(var(--accent-rgb), 0.25);
     border-radius: 10px;
     font-family: var(--font-sans);
     font-size: 14px;
     font-weight: 600;
-    color: #C0763A;
+    color: var(--accent-text);
     cursor: pointer;
     transition: all 0.2s ease;
     text-align: center;
   }
   .mobileSheetBtn:hover {
-    background: rgba(192, 118, 58, 0.12);
-    border-color: rgba(192, 118, 58, 0.4);
+    background: rgba(var(--accent-rgb), 0.12);
+    border-color: rgba(var(--accent-rgb), 0.4);
   }
 }
 

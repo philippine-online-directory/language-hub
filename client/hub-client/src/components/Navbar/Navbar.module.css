@@ -6,10 +6,20 @@
   align-items: center;
   height: 80px;
   background: var(--bg-surface);
-  border-bottom: 1px solid var(--border-rgba);
-  box-shadow: 0 10px 32px rgba(55, 42, 31, 0.06);
+  box-shadow: 0 10px 32px rgba(var(--shadow-rgb), 0.06);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+}
+
+.navbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: linear-gradient(var(--ph-blue) 50%, var(--ph-red) 50%);
+  pointer-events: none;
 }
 
 .container {
@@ -53,7 +63,7 @@
 }
 
 .logoAccent {
-  color: var(--copper-500);
+  color: var(--brand-red);
   font-weight: 700;
 }
 
@@ -107,7 +117,7 @@
   left: 14px;
   height: 2px;
   border-radius: 2px;
-  background: var(--copper-500);
+  background: var(--accent-text);
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -117,7 +127,7 @@
 .menuOpen .menuTrigger,
 .menuTrigger.active {
   color: var(--text-primary);
-  background: rgba(192, 118, 58, 0.09);
+  background: rgba(var(--accent-rgb), 0.09);
 }
 
 .menuTrigger:hover::after,
@@ -133,7 +143,7 @@
 .chevron {
   width: 14px;
   height: 14px;
-  color: var(--copper-500);
+  color: var(--accent-text);
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -147,10 +157,10 @@
   left: 50%;
   width: min(380px, calc(100vw - 32px));
   padding: 8px;
-  border: 1px solid rgba(192, 118, 58, 0.18);
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
   border-radius: 16px;
   background: var(--bg-elevated);
-  box-shadow: 0 24px 56px rgba(55, 42, 31, 0.16), 0 5px 16px rgba(55, 42, 31, 0.07);
+  box-shadow: 0 24px 56px rgba(var(--shadow-rgb), 0.16), 0 5px 16px rgba(var(--shadow-rgb), 0.07);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -185,7 +195,7 @@
 .dropdownHeading > span {
   display: block;
   margin-bottom: 3px;
-  color: var(--copper-500);
+  color: var(--accent-text);
   font-family: var(--font-serif);
   font-size: 18px;
   font-weight: 650;
@@ -226,7 +236,7 @@
 
 .dropdownLink:hover,
 .dropdownLink:focus-visible {
-  background: rgba(192, 118, 58, 0.09);
+  background: rgba(var(--accent-rgb), 0.09);
   color: var(--text-primary);
   transform: translateX(2px);
 }
@@ -261,7 +271,7 @@
   width: 18px;
   height: 18px;
   flex: 0 0 auto;
-  color: var(--copper-500);
+  color: var(--accent-text);
   opacity: 0.72;
   transition: transform 180ms ease, opacity 180ms ease;
 }
@@ -295,8 +305,8 @@
 }
 
 .profileButton:hover {
-  border-color: rgba(192, 118, 58, 0.35);
-  background: rgba(192, 118, 58, 0.07);
+  border-color: rgba(var(--accent-rgb), 0.35);
+  background: rgba(var(--accent-rgb), 0.07);
   transform: translateY(-1px);
 }
 
@@ -308,7 +318,7 @@
   height: 34px;
   flex: 0 0 auto;
   border-radius: 50%;
-  background: var(--copper-500);
+  background: var(--accent-text);
   color: #fff;
   font-family: var(--font-serif);
   font-size: 15px;
@@ -349,9 +359,9 @@
 }
 
 .logoutButton:hover {
-  border-color: rgba(192, 118, 58, 0.4);
-  background: rgba(192, 118, 58, 0.08);
-  color: var(--copper-500);
+  border-color: rgba(var(--accent-rgb), 0.4);
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--accent-text);
 }
 
 .logoutButton:active {
@@ -366,7 +376,7 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: rgba(20, 15, 11, 0.48);
+  background: rgba(var(--shadow-rgb), 0.48);
   backdrop-filter: blur(4px);
   animation: overlayFadeIn 180ms ease;
 }
@@ -379,7 +389,7 @@
   border: 1px solid var(--border-rgba);
   border-radius: 20px;
   background: var(--bg-elevated);
-  box-shadow: 0 24px 64px rgba(20, 15, 11, 0.2), 0 8px 24px rgba(192, 118, 58, 0.1);
+  box-shadow: 0 24px 64px rgba(var(--shadow-rgb), 0.2), 0 8px 24px rgba(var(--accent-rgb), 0.1);
   text-align: center;
   animation: modalSlideIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -400,7 +410,7 @@
 }
 
 .modalClose:hover {
-  background: rgba(192, 118, 58, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
   color: var(--text-primary);
 }
 
@@ -412,8 +422,8 @@
   height: 52px;
   margin: 0 auto 16px;
   border-radius: 14px;
-  background: rgba(192, 118, 58, 0.1);
-  color: var(--copper-500);
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent-text);
 }
 
 .modalTitle {

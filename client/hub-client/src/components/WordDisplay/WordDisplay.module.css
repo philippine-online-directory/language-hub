@@ -36,7 +36,7 @@
 
 .collapsedCard:hover {
   background: var(--bg-elevated);
-  border-color: rgba(192, 118, 58, 0.38);
+  border-color: rgba(var(--accent-rgb), 0.38);
 }
 
 .collapsedView {
@@ -82,7 +82,7 @@
 }
 
 .linked:hover .wordCollapsed {
-  color: #A95F29;
+  color: var(--accent-text);
 }
 
 .wordEnglish {
@@ -135,21 +135,21 @@
 }
 
 .contributeButton:hover {
-  color: #C0763A;
-  background: rgba(192, 118, 58, 0.08);
+  color: var(--accent-text);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 
 .wordLink {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: rgba(192, 118, 58, 0.35);
+  text-decoration-color: rgba(var(--accent-rgb), 0.35);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   transition: color 160ms ease, text-decoration-color 160ms ease;
 }
 
 .wordLink:hover {
-  color: #A95F29;
+  color: var(--accent-text);
   text-decoration-color: currentColor;
 }
 
@@ -174,9 +174,9 @@
 
 .quickViewButton:hover,
 .collapseButton:hover {
-  color: #A95F29;
-  background: rgba(192, 118, 58, 0.08);
-  border-color: rgba(192, 118, 58, 0.3);
+  color: var(--accent-text);
+  background: rgba(var(--accent-rgb), 0.08);
+  border-color: rgba(var(--accent-rgb), 0.3);
 }
 
 .quickViewButton:active,
@@ -251,18 +251,18 @@
   left: 0;
   width: 32px;
   height: 2px;
-  background: #C0763A;
+  background: var(--accent);
 }
 
 .partOfSpeechBadge {
   display: inline-block;
   padding: 3px 10px;
-  background: rgba(192, 118, 58, 0.08);
-  border: 1px solid rgba(192, 118, 58, 0.25);
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
   border-radius: 20px;
   font-size: 12px;
   font-weight: 600;
-  color: #C0763A;
+  color: var(--accent-text);
   text-transform: capitalize;
   letter-spacing: 0.4px;
 }
@@ -289,9 +289,9 @@
   flex-direction: column;
   gap: 8px;
   padding: 12px 16px;
-  background: rgba(192, 118, 58, 0.05);
+  background: rgba(var(--accent-rgb), 0.05);
   border-radius: 8px;
-  border-left: 3px solid #C0763A;
+  border-left: 3px solid var(--accent);
 }
 
 .audioLabel {
@@ -310,7 +310,7 @@
 }
 
 .audio:focus {
-  box-shadow: 0 0 0 3px rgba(192, 118, 58, 0.1);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.1);
 }
 
 .example {
@@ -331,7 +331,7 @@
   top: 8px;
   left: 8px;
   font-size: 24px;
-  color: rgba(192, 118, 58, 0.3);
+  color: rgba(var(--accent-rgb), 0.3);
   font-family: var(--font-serif);
 }
 
@@ -399,7 +399,7 @@
 }
 
 .authorLink {
-  color: #C0763A;
+  color: var(--accent-text);
   font-weight: 600;
   text-decoration: none;
   transition: all 0.3s ease;
@@ -413,12 +413,12 @@
   left: 0;
   width: 0;
   height: 2px;
-  background: #C0763A;
+  background: var(--accent);
   transition: width 0.3s ease;
 }
 
 .authorLink:hover {
-  color: #D68A4F;
+  color: var(--accent-text);
 }
 
 .authorLink:hover::after {
@@ -479,7 +479,7 @@
 
 .secondaryAuthorLink {
   display: block;
-  color: #C0763A;
+  color: var(--accent-text);
   font-weight: 500;
   text-decoration: none;
   transition: all 0.3s ease;
@@ -494,12 +494,12 @@
   left: 0;
   width: 0;
   height: 2px;
-  background: #C0763A;
+  background: var(--accent);
   transition: width 0.3s ease;
 }
 
 .secondaryAuthorLink:hover {
-  color: #D68A4F;
+  color: var(--accent-text);
 }
 
 .secondaryAuthorLink:hover::after {
@@ -551,7 +551,7 @@
 }
 
 .removeButton:hover {
-  color: #A95F29;
+  color: var(--accent-text);
   text-decoration: underline;
 }
 
@@ -561,7 +561,7 @@
   align-items: center;
   gap: 8px;
   padding: 8px 4px;
-  color: #A95F29;
+  color: var(--accent-text);
   font-weight: 700;
 }
 
@@ -578,7 +578,7 @@
   background: rgba(107, 114, 128, 0.04);
   border-radius: 8px;
   border: 1px solid var(--border-rgba);
-  border-left: 3px solid rgba(192, 118, 58, 0.4);
+  border-left: 3px solid rgba(var(--accent-rgb), 0.4);
 }
 
 .usageCommentLabel {
@@ -587,7 +587,7 @@
   gap: 5px;
   font-size: 11px;
   font-weight: 700;
-  color: #C0763A;
+  color: var(--accent-text);
   text-transform: uppercase;
   letter-spacing: 0.07em;
   margin-bottom: 6px;
@@ -640,8 +640,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(234, 179, 8, 0.10);
-  border: 1px solid rgba(234, 179, 8, 0.28);
+  background: rgba(var(--highlight-rgb), 0.10);
+  border: 1px solid rgba(var(--highlight-rgb), 0.28);
   border-radius: 8px;
   color: #B45309;
   cursor: pointer;
@@ -651,18 +651,18 @@
 }
 
 .missingBadge:hover {
-  background: rgba(234, 179, 8, 0.18);
-  border-color: rgba(234, 179, 8, 0.5);
+  background: rgba(var(--highlight-rgb), 0.18);
+  border-color: rgba(var(--highlight-rgb), 0.5);
   color: #92400E;
 }
 
 .missingBadge:active {
-  background: rgba(234, 179, 8, 0.24);
+  background: rgba(var(--highlight-rgb), 0.24);
 }
 
 .missingBadgeActive {
-  background: rgba(234, 179, 8, 0.18);
-  border-color: rgba(234, 179, 8, 0.5);
+  background: rgba(var(--highlight-rgb), 0.18);
+  border-color: rgba(var(--highlight-rgb), 0.5);
   color: #92400E;
 }
 
@@ -674,9 +674,9 @@
 
 .detailsBadge:hover,
 .detailsBadge.missingBadgeActive {
-  background: rgba(192, 118, 58, 0.08);
-  border-color: rgba(192, 118, 58, 0.28);
-  color: #C0763A;
+  background: rgba(var(--accent-rgb), 0.08);
+  border-color: rgba(var(--accent-rgb), 0.28);
+  color: var(--accent-text);
 }
 
 /* ── Missing fields popup ──────────────────────────────────────────────────── */
@@ -692,13 +692,13 @@
   background: var(--bg-elevated);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(234, 179, 8, 0.22);
+  border: 1px solid rgba(var(--highlight-rgb), 0.22);
   border-radius: 12px;
   padding: 14px 16px;
   box-shadow:
     0 4px 6px rgba(0, 0, 0, 0.04),
     0 10px 24px rgba(0, 0, 0, 0.08),
-    0 0 0 1px rgba(234, 179, 8, 0.08);
+    0 0 0 1px rgba(var(--highlight-rgb), 0.08);
   transform-origin: top right;
   animation: missingPopupIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -726,7 +726,7 @@
   background: var(--bg-elevated);
   border: 1px solid var(--border-rgba);
   border-radius: 7px;
-  box-shadow: 0 8px 20px rgba(31, 23, 17, 0.12);
+  box-shadow: 0 8px 20px rgba(var(--shadow-rgb), 0.12);
   font-size: 12px;
   font-weight: 600;
   line-height: 16px;
@@ -804,12 +804,12 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: rgba(234, 179, 8, 0.7);
+  background: rgba(var(--highlight-rgb), 0.7);
   flex-shrink: 0;
 }
 
 .detailsDot {
-  background: rgba(192, 118, 58, 0.65);
+  background: rgba(var(--accent-rgb), 0.65);
 }
 
 /* Reduced Motion */
