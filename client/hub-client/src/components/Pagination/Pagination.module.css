@@ -53,9 +53,9 @@
 
 .pageButton:hover:not(:disabled) {
   background: var(--bg-elevated);
-  border-color: rgba(192, 118, 58, 0.3);
+  border-color: rgba(var(--accent-rgb), 0.3);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(192, 118, 58, 0.15);
+  box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.15);
 }
 
 .pageButton:active:not(:disabled) {
@@ -68,16 +68,16 @@
 }
 
 .pageButton.active {
-  background: #C0763A;
-  border-color: #C0763A;
+  background: var(--accent);
+  border-color: var(--accent);
   color: #FFFFFF;
-  box-shadow: 0 4px 16px rgba(192, 118, 58, 0.25);
+  box-shadow: 0 4px 16px rgba(var(--accent-rgb), 0.25);
   transform: scale(1.05);
 }
 
 .pageButton.active:hover {
   transform: scale(1.05);
-  box-shadow: 0 6px 20px rgba(192, 118, 58, 0.3);
+  box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.3);
 }
 
 .navButton {

@@ -158,8 +158,8 @@
 
 .batchItem:hover,
 .batchItem:focus-visible {
-  border-color: rgba(192, 118, 58, 0.55);
-  box-shadow: 0 10px 24px rgba(192, 118, 58, 0.12);
+  border-color: rgba(var(--accent-rgb), 0.55);
+  box-shadow: 0 10px 24px rgba(var(--accent-rgb), 0.12);
   transform: translateY(-2px);
 }
 
@@ -184,8 +184,8 @@
 }
 
 .selected {
-  border-color: #C0763A;
-  box-shadow: 0 0 0 3px rgba(192, 118, 58, 0.12);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.12);
 }
 
 .detailHeader {
@@ -217,8 +217,8 @@
 }
 
 .summaryItem:hover {
-  border-color: rgba(192, 118, 58, 0.45);
-  box-shadow: 0 8px 20px rgba(192, 118, 58, 0.1);
+  border-color: rgba(var(--accent-rgb), 0.45);
+  box-shadow: 0 8px 20px rgba(var(--accent-rgb), 0.1);
   transform: translateY(-1px);
 }
 
@@ -271,7 +271,7 @@
 }
 
 .table tbody tr:hover {
-  background: rgba(192, 118, 58, 0.06);
+  background: rgba(var(--accent-rgb), 0.06);
 }
 
 .badge {

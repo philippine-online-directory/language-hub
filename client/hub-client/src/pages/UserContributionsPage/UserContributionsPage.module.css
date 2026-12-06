@@ -94,8 +94,8 @@
 
 .statItem:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 48px rgba(192, 118, 58, 0.12);
-  border-color: rgba(192, 118, 58, 0.3);
+  box-shadow: 0 16px 48px rgba(var(--accent-rgb), 0.12);
+  border-color: rgba(var(--accent-rgb), 0.3);
 }
 
 .statValue {
@@ -103,7 +103,7 @@
   font-size: 42px;
   line-height: 1;
   font-weight: 600;
-  background: #C0763A;
+  background: var(--accent);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -150,19 +150,19 @@
 }
 
 .error {
-  background: rgba(192, 118, 58, 0.05);
-  border: 1px solid rgba(192, 118, 58, 0.2);
+  background: rgba(var(--accent-rgb), 0.05);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
   border-radius: 16px;
   padding: 40px 32px;
-  color: #C0763A;
+  color: var(--accent-text);
   font-size: 16px;
 }
 
 .loadingSpinner {
   width: 48px;
   height: 48px;
-  border: 4px solid rgba(192, 118, 58, 0.1);
-  border-top-color: #C0763A;
+  border: 4px solid rgba(var(--accent-rgb), 0.1);
+  border-top-color: var(--accent);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -195,7 +195,7 @@
   .loadingSpinner {
     animation: none;
     border-top-color: transparent;
-    border-right-color: #C0763A;
+    border-right-color: var(--accent);
   }
 }
 
@@ -250,12 +250,5 @@
 
   .statLabel {
     font-size: 12px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .statValue {
-    background: none;
-    -webkit-text-fill-color: var(--text-primary);
   }
 }

@@ -4,7 +4,7 @@ export default function Button({ children, variant = 'primary', onClick, type, d
     const classes = [
         styles.button,
         styles[variant],
-        fullWidth ? styles.fullWdith : '',
+        fullWidth ? styles.fullWidth : '',
         loading ? styles.loading : '',
         className
     ].filter(Boolean).join(' ');
@@ -15,9 +15,9 @@ export default function Button({ children, variant = 'primary', onClick, type, d
             onClick={onClick}
             disabled={disabled || loading}
             className={classes}
+            aria-busy={loading || undefined}
         >
             <span className={styles.t}>{children}</span>
-            <span className={styles.blob} />
         </button>
     );
 }

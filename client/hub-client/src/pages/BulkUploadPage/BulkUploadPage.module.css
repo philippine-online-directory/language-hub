@@ -34,7 +34,7 @@
 }
 
 .singleLink {
-  color: #C0763A;
+  color: var(--accent-text);
   text-decoration: none;
   font-weight: 500;
   white-space: nowrap;
@@ -109,8 +109,8 @@
 .mappingSelect:focus,
 .cellInput:focus {
   outline: none;
-  border-color: #C0763A;
-  box-shadow: 0 0 0 4px rgba(192, 118, 58, 0.1);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.1);
 }
 
 .select:focus {
@@ -126,7 +126,7 @@
 .fileInput::file-selector-button {
   padding: 7px 14px;
   margin-right: 12px;
-  background: #C0763A;
+  background: var(--accent);
   color: white;
   border: none;
   border-radius: 8px;
@@ -137,7 +137,7 @@
 }
 
 .fileInput::file-selector-button:hover {
-  background: #A96432;
+  background: var(--accent-hover);
   transform: translateY(-1px);
 }
 
@@ -166,8 +166,8 @@
 }
 
 .activeMode {
-  border-color: #C0763A;
-  box-shadow: 0 0 0 4px rgba(192, 118, 58, 0.08);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.08);
 }
 
 .uploadSection {
@@ -180,9 +180,9 @@
   font-size: 14px;
   color: var(--text-secondary);
   padding: 8px 12px;
-  background: rgba(192, 118, 58, 0.05);
+  background: rgba(var(--accent-rgb), 0.05);
   border-radius: 8px;
-  border-left: 3px solid #C0763A;
+  border-left: 3px solid var(--accent);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -375,13 +375,13 @@
   height: 10px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(192, 118, 58, 0.14);
+  background: rgba(var(--accent-rgb), 0.14);
 }
 
 .progressFill {
   height: 100%;
   border-radius: inherit;
-  background: #C0763A;
+  background: var(--accent);
   transition: width 0.45s ease;
 }
 
@@ -502,15 +502,15 @@
 .steps li {
   margin: 0;
   padding: 10px 12px;
-  border-left: 3px solid #C0763A;
+  border-left: 3px solid var(--accent);
   border-radius: 8px;
-  background: rgba(192, 118, 58, 0.07);
+  background: rgba(var(--accent-rgb), 0.07);
   color: var(--text-primary);
   font-weight: 500;
 }
 
 .steps li::marker {
-  color: #C0763A;
+  color: var(--accent-text);
   font-weight: 700;
 }
 
@@ -549,7 +549,7 @@
 }
 
 .optionalHeading {
-  color: #C0763A !important;
+  color: var(--accent-text) !important;
 }
 
 .fields p {
@@ -631,7 +631,7 @@
 
 .modalClose:hover {
   color: var(--text-primary);
-  border-color: #C0763A;
+  border-color: var(--accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -652,22 +652,22 @@
     margin: 0 0 16px;
     min-height: 44px;
     padding: 10px 14px;
-    background: rgba(192, 118, 58, 0.07);
-    border: 1px solid rgba(192, 118, 58, 0.25);
+    background: rgba(var(--accent-rgb), 0.07);
+    border: 1px solid rgba(var(--accent-rgb), 0.25);
     border-radius: 10px;
     font-family: var(--font-sans);
     font-size: 16px;
     line-height: 22px;
     font-weight: 600;
-    color: #C0763A;
+    color: var(--accent-text);
     cursor: pointer;
     transition: all 0.2s ease;
     text-align: center;
   }
 
   .mobileSheetBtn:hover {
-    background: rgba(192, 118, 58, 0.12);
-    border-color: rgba(192, 118, 58, 0.4);
+    background: rgba(var(--accent-rgb), 0.12);
+    border-color: rgba(var(--accent-rgb), 0.4);
   }
 
   .layout {

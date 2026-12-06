@@ -4,20 +4,12 @@ function StatusLabel({ label }) {
     return <span className={styles.srOnly}>{label}</span>;
 }
 
-function LanguageCardSkeleton({ index }) {
+function LanguageCardSkeleton() {
     return (
-        <div className={styles.languageCard} aria-hidden="true" key={index}>
+        <div className={styles.languageCard} aria-hidden="true">
             <div className={`${styles.languageTitle} ${styles.bone}`} />
-            <div className={styles.chipRow}>
-                <div className={`${styles.isoChip} ${styles.bone}`} />
-                <div className={`${styles.speakerLine} ${styles.bone}`} />
-            </div>
+            <div className={`${styles.speakerLine} ${styles.bone}`} />
             <div className={`${styles.wordCount} ${styles.bone}`} />
-            <div className={styles.progressLabels}>
-                <div className={`${styles.progressText} ${styles.bone}`} />
-                <div className={`${styles.progressPercent} ${styles.bone}`} />
-            </div>
-            <div className={`${styles.progressTrack} ${styles.bone}`} />
         </div>
     );
 }
@@ -85,7 +77,7 @@ export default function LoadingSkeleton({ variant = 'cards', label = 'Loading co
     if (variant === 'languages') {
         return (
             <div className={`${styles.skeleton} ${styles.languages}`} role="status" aria-label={label} aria-live="polite">
-                {Array.from({ length: 6 }, (_, index) => <LanguageCardSkeleton key={index} index={index} />)}
+                {Array.from({ length: 6 }, (_, index) => <LanguageCardSkeleton key={index} />)}
                 <StatusLabel label={label} />
             </div>
         );

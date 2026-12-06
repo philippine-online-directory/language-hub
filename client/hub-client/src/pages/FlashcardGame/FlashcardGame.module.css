@@ -70,7 +70,7 @@
 .resultsStatValue {
     font-size: 28px;
     font-weight: 700;
-    color: #C0763A;
+    color: var(--accent-text);
     letter-spacing: -0.02em;
 }
 
@@ -196,8 +196,8 @@
 
 .statItem:hover {
   background: var(--bg-elevated);
-  border-color: rgba(192, 118, 58, 0.3);
-  box-shadow: 0 8px 24px rgba(192, 118, 58, 0.1);
+  border-color: rgba(var(--accent-rgb), 0.3);
+  box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.1);
 }
 
 .statLabel {
@@ -212,7 +212,7 @@
 .statValue {
   font-size: 24px;
   font-weight: 600;
-  color: #C0763A;
+  color: var(--accent-text);
   font-family: var(--font-serif);
 }
 
@@ -230,10 +230,10 @@
 
 .progressFill {
   height: 100%;
-  background: #C0763A;
+  background: var(--accent);
   border-radius: 12px;
   transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 0 12px rgba(192, 118, 58, 0.4);
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.4);
   position: relative;
 }
 
@@ -295,7 +295,7 @@
   border-radius: 16px;
   padding: 48px;
   border: 1px solid var(--border-rgba);
-  box-shadow: 0 8px 32px rgba(192, 118, 58, 0.08);
+  box-shadow: 0 8px 32px rgba(var(--accent-rgb), 0.08);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -309,8 +309,8 @@
 
 .flashcardWrapper:hover .cardFace {
   background: var(--bg-elevated);
-  border-color: rgba(192, 118, 58, 0.3);
-  box-shadow: 0 20px 60px rgba(192, 118, 58, 0.15);
+  border-color: rgba(var(--accent-rgb), 0.3);
+  box-shadow: 0 20px 60px rgba(var(--accent-rgb), 0.15);
   transform: translateY(-4px) translateZ(0);
 }
 
@@ -349,11 +349,11 @@
   display: inline-flex;
   align-items: center;
   padding: 6px 12px;
-  background: rgba(192, 118, 58, 0.1);
-  border: 1px solid #C0763A;
+  background: rgba(var(--accent-rgb), 0.1);
+  border: 1px solid var(--accent);
   border-radius: 8px;
   font-size: 12px;
-  color: #C0763A;
+  color: var(--accent-text);
   font-weight: 600;
   letter-spacing: 0.02em;
   margin-top: 12px;
@@ -384,7 +384,7 @@
 
 .flashcardWrapper:hover .flipHint {
   opacity: 1;
-  color: #C0763A;
+  color: var(--accent-text);
 }
 
 .flipHint svg {
@@ -407,7 +407,7 @@
   backdrop-filter: blur(10px);
   border: 1px solid var(--border-rgba);
   border-radius: 12px;
-  color: #C0763A;
+  color: var(--accent-text);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -417,9 +417,9 @@
 
 .detailsToggle:hover {
   background: var(--bg-elevated);
-  border-color: rgba(192, 118, 58, 0.3);
+  border-color: rgba(var(--accent-rgb), 0.3);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(192, 118, 58, 0.1);
+  box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.1);
 }
 
 .detailsCard {
@@ -444,7 +444,7 @@
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #C0763A;
+  color: var(--accent-text);
   font-weight: 600;
   margin-bottom: 8px;
 }
@@ -485,9 +485,9 @@
 
 .navButton:hover:not(:disabled) {
   background: var(--bg-elevated);
-  border-color: rgba(192, 118, 58, 0.3);
+  border-color: rgba(var(--accent-rgb), 0.3);
   transform: translateY(-3px);
-  box-shadow: 0 20px 60px rgba(192, 118, 58, 0.15);
+  box-shadow: 0 20px 60px rgba(var(--accent-rgb), 0.15);
 }
 
 .navButton:active:not(:disabled) {
@@ -533,9 +533,9 @@
 .exitButton:hover {
   background: var(--bg-elevated);
   color: var(--text-primary);
-  border-color: rgba(192, 118, 58, 0.3);
+  border-color: rgba(var(--accent-rgb), 0.3);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(192, 118, 58, 0.1);
+  box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.1);
 }
 
 .exitButton svg {
@@ -590,8 +590,8 @@ kbd {
 .spinner {
   width: 48px;
   height: 48px;
-  border: 4px solid rgba(192, 118, 58, 0.1);
-  border-top-color: #C0763A;
+  border: 4px solid rgba(var(--accent-rgb), 0.1);
+  border-top-color: var(--accent);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -623,7 +623,7 @@ kbd {
   .spinner {
     animation: none;
     border-top-color: transparent;
-    border-right-color: #C0763A;
+    border-right-color: var(--accent);
   }
 }
 

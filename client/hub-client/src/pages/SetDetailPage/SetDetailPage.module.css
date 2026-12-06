@@ -66,11 +66,11 @@
 
 .publicBadge {
   padding: 6px 14px;
-  background: rgba(192, 118, 58, 0.15);
-  border: 1px solid rgba(192, 118, 58, 0.3);
+  background: rgba(var(--accent-rgb), 0.15);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: 20px;
   font-size: 12px;
-  color: #C0763A;
+  color: var(--accent-text);
   font-weight: 600;
   animation: pulse 2s ease-in-out infinite;
 }
@@ -166,7 +166,7 @@
   margin-bottom: 8px;
   font-size: 13px;
   font-weight: 700;
-  color: #C0763A;
+  color: var(--accent-text);
 }
 
 .gamesDescription {
@@ -199,13 +199,13 @@
 }
 
 .gameOption:hover {
-  border-color: rgba(192, 118, 58, 0.45);
-  box-shadow: 0 14px 36px rgba(192, 118, 58, 0.12);
+  border-color: rgba(var(--accent-rgb), 0.45);
+  box-shadow: 0 14px 36px rgba(var(--accent-rgb), 0.12);
   transform: translateY(-2px);
 }
 
 .gameOption:focus-visible {
-  outline: 3px solid rgba(192, 118, 58, 0.25);
+  outline: 3px solid rgba(var(--accent-rgb), 0.25);
   outline-offset: 2px;
 }
 
@@ -231,7 +231,7 @@
   margin-top: 18px;
   font-size: 14px;
   font-weight: 700;
-  color: #C0763A;
+  color: var(--accent-text);
 }
 
 .gameOptionAction svg {
@@ -249,7 +249,7 @@
   flex-shrink: 0;
   align-items: center;
   font-size: 15px;
-  color: #C0763A;
+  color: var(--accent-text);
   text-decoration: none;
   font-weight: 500;
   transition: all 0.3s ease;
@@ -264,7 +264,7 @@
   left: 0;
   width: 0;
   height: 2px;
-  background: #C0763A;
+  background: var(--accent);
   transition: width 0.3s ease;
 }
 
@@ -315,7 +315,7 @@
 }
 
 .emptyLink {
-  color: #C0763A;
+  color: var(--accent-text);
   font-weight: 500;
 }
 
@@ -374,10 +374,3 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .setName {
-    background: none;
-    -webkit-text-fill-color: var(--text-primary);
-    animation: none;
-  }
-}

@@ -111,7 +111,7 @@
   min-width: 72px;
   font-size: 13px;
   font-weight: 700;
-  color: #C0763A;
+  color: var(--accent-text);
   letter-spacing: 0.04em;
 }
 
@@ -144,20 +144,20 @@
 }
 
 .errorCard {
-  background: rgba(192, 118, 58, 0.05);
-  border: 1px solid rgba(192, 118, 58, 0.2);
+  background: rgba(var(--accent-rgb), 0.05);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
   border-radius: 16px;
 }
 
 .errorCard p {
-  color: #C0763A;
+  color: var(--accent-text);
 }
 
 .loadingSpinner {
   width: 48px;
   height: 48px;
-  border: 4px solid rgba(192, 118, 58, 0.1);
-  border-top-color: #C0763A;
+  border: 4px solid rgba(var(--accent-rgb), 0.1);
+  border-top-color: var(--accent);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
